@@ -1,76 +1,118 @@
 from uuid import uuid4
 from langgraph.types import Command
+from langgraph.errors import GraphRecursionError
+
 from workflow import graph
 
+
+def show_menu():
+
+    print("\n----- CLOTHING MENU -----")
+    print("1. Black Shirt (M)   - Rs.799")
+    print("2. White Shirt (L)   - Rs.799")
+    print("3. Black T-shirt (M) - Rs.499")
+    print("4. Blue Jeans (L)    - Rs.1299")
+    print("5. Grey Hoodie (XL)  - Rs.1499")
+
+    print("\nPlease enter your order details.")
+    print("Include name, product, size, colour and quantity.")
+
+
 print("=" * 45)
-print("WELCOME TO CLOTHING STORE AI AGENT")
+print("WELCOME TO CLOTHING STORE AI")
 print("=" * 45)
+
 
 while True:
 
-    message = input("\nYou: ").strip()
+    message = input("\nCustomer: ").strip()
 
-    # Exit
-    if message.lower() == "exit":
-        print("Agent: Thank you for visiting!")
-        break
-
-    # Handle empty messages
     if not message:
         continue
 
-    # Handle greetings
+    if message.lower() == "exit":
+
+        print("Agent: Thank you for visiting!")
+        break
+
     if message.lower() in [
         "hi", "hii", "hello", "hey",
-        "good morning", "good evening"
+        "menu", "show menu"
     ]:
-        print("Agent: Hello! Welcome to our clothing store.")
-        print("Agent: How can I help you today?")
+
+        print("Agent: Welcome to our clothing store!")
+        show_menu()
         continue
 
-    # Handle thanks
-    if message.lower() in [
-        "thanks", "thank you"
-    ]:
+    if message.lower() in ["thanks", "thank you"]:
+
         print("Agent: You're welcome!")
         continue
 
     config = {
         "configurable": {
             "thread_id": str(uuid4())
-        }
+        },
+        "recursion_limit": 25
     }
 
     try:
+
         result = graph.invoke(
-            {"message": message},
+            {
+                "message": message,
+                "customer_done": False,
+                "inventory_done": False,
+                "order_done": False,
+                "available": False,
+                "saved": False
+            },
             config=config
         )
 
-        approval = result["__interrupt__"][0].value
+        # Check for human approval
+        if result.get("__interrupt__"):
 
-        print("\n----- ORDER DETAILS -----")
+            approval = result["__interrupt__"][0].value
 
-        for key, value in approval["order"].items():
-            print(f"{key}: {value}")
+            print("\n----- ORDER DETAILS -----")
 
-        decision = input(
-            "\nDo you approve this order? (yes/no): "
-        ).strip().lower()
+            for key, value in approval["order"].items():
 
-        while decision not in ["yes", "no"]:
+                print(f"{key}: {value}")
+
+            print(
+                "Total price: Rs.",
+                approval["total_price"]
+            )
+
             decision = input(
-                "Please enter yes or no: "
+                "\nOwner approval (yes/no): "
             ).strip().lower()
 
-        result = graph.invoke(
-            Command(resume=decision),
-            config=config
+            while decision not in ["yes", "no"]:
+
+                decision = input(
+                    "Enter yes or no: "
+                ).strip().lower()
+
+            result = graph.invoke(
+                Command(resume=decision),
+                config=config
+            )
+
+        print(
+            "\nAgent:",
+            result.get("response", "Process completed.")
         )
 
-        print("\nAgent:", result["response"])
+    except GraphRecursionError:
+
+        print("ERROR: Supervisor recursion limit reached.")
+        print("Check team.log for repeated agent calls.")
 
     except Exception as error:
+
         print("Error:", type(error).__name__)
-        print("Agent: Please provide your complete order details.")
-        print("Include name, product, size, colour and quantity.")
+        print(str(error))
+        print("Please check your input and configuration.")

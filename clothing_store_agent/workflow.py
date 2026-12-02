@@ -1,77 +1,63 @@
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 
-from models import OrderState
+from models import TeamState
 
 from agents import (
     customer_agent,
-    approval_node,
-    confirmed_node,
-    rejected_node
+    inventory_agent,
+    order_agent
 )
 
+from supervisor import supervisor
 
-# Conditional router
-def route_approval(state: OrderState):
 
-    if state["approved"]:
-        return "confirmed_node"
+# Routing function
+def route_agent(state: TeamState):
 
-    return "rejected_node"
+    return state["next_agent"]
 
 
 # Create graph
-builder = StateGraph(OrderState)
+builder = StateGraph(TeamState)
 
 
-# Add four nodes
-builder.add_node(
-    "customer_agent", customer_agent
-)
-
-builder.add_node(
-    "approval_node", approval_node
-)
-
-builder.add_node(
-    "confirmed_node", confirmed_node
-)
-
-builder.add_node(
-    "rejected_node", rejected_node
-)
+# Add supervisor
+builder.add_node("supervisor", supervisor)
 
 
-# Add edges
-builder.add_edge(START, "customer_agent")
-
-builder.add_edge(
-    "customer_agent",
-    "approval_node"
-)
+# Add three agents
+builder.add_node("customer_agent", customer_agent)
+builder.add_node("inventory_agent", inventory_agent)
+builder.add_node("order_agent", order_agent)
 
 
-# Conditional edge
+# Start with supervisor
+builder.add_edge(START, "supervisor")
+
+
+# Supervisor routing
 builder.add_conditional_edges(
-    "approval_node",
-    route_approval,
+    "supervisor",
+    route_agent,
     {
-        "confirmed_node": "confirmed_node",
-        "rejected_node": "rejected_node"
+        "customer_agent": "customer_agent",
+        "inventory_agent": "inventory_agent",
+        "order_agent": "order_agent",
+        "FINISH": END
     }
 )
 
 
-builder.add_edge("confirmed_node", END)
+# Every agent returns to supervisor
+builder.add_edge("customer_agent", "supervisor")
+builder.add_edge("inventory_agent", "supervisor")
+builder.add_edge("order_agent", "supervisor")
 
-builder.add_edge("rejected_node", END)
 
-
-# Memory checkpointer
+# Memory
 memory = InMemorySaver()
 
 
-# Compile graph
-graph = builder.compile(
-    checkpointer=memory
-)
+# Compile
+graph = builder.compile(checkpointer=memory)
