@@ -1,0 +1,4 @@
+2026-12-02 06:59:31,185 - SUPERVISOR: Checking state
+2026-12-02 06:59:31,185 - SUPERVISOR: Routing to customer_agent
+2026-12-02 06:59:31,186 - CUSTOMER: Processing message
+2026-12-02 06:59:33,514 - HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
