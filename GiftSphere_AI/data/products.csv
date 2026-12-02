@@ -1,0 +1,31 @@
+product_id,product_name,category,description,occasion,selling_price,purchase_cost,stock_quantity,tax_rate,recipients,featured
+P001,Premium Gift Hamper,Gift Hampers,Decorative assorted gift hamper,Birthday,1000,700,50,18,mother|father|friend|family,false
+P002,Personalized Mug,Personalized Gifts,Custom printed ceramic mug,Birthday,350,200,100,18,mother|father|sister|brother|friend|teacher,true
+P003,Wooden Photo Frame,Photo Frames,Decorative wooden photo frame,Anniversary,500,300,80,18,mother|father|family,true
+P004,Glass Showpiece,Decorative Gifts,Elegant glass decorative item,Wedding,750,450,30,18,mother|family|friend,false
+P005,Corporate Trophy,Corporate Gifts,Decorative achievement trophy,Corporate,800,500,40,18,teacher|friend,false
+P006,Gift Water Bottle,Personalized Gifts,Reusable personalized bottle,Corporate,600,400,60,18,father|brother|friend,true
+P007,Decorative Wall Clock,Home Decor,Premium decorative wall clock,Wedding,900,550,25,18,mother|father|family,false
+P008,Desk Plant Kit,Corporate Gifts,Mini planter with a seed kit,Corporate,280,160,60,18,teacher|friend|mother,false
+P009,Executive Notebook Set,Corporate Gifts,Hardcover notebook with a pen,Corporate,400,240,120,18,father|teacher|brother,false
+P010,Bamboo Desk Organizer,Corporate Gifts,Desktop tray with phone stand,Corporate,450,250,70,18,father|teacher|brother,false
+P011,Glass Candle Holder,Home Decor,Textured glass tea light holder,Wedding,360,210,35,18,mother|sister|friend,true
+P012,Crystal Swan Pair,Glass Showpieces,Pair of decorative crystal swans,Anniversary,1150,720,20,18,mother|family,false
+P013,Ceramic Tea Set,Home Decor,Tea pot and two matching cups,Wedding,1350,850,24,18,mother|family|teacher,false
+P014,Chocolate Gift Box,Gift Hampers,Assorted wrapped chocolate selection,Birthday,550,340,45,18,mother|sister|friend|family,false
+P015,Memory Photo Frame,Photo Frames,Collage frame for six photographs,Anniversary,720,420,28,18,mother|father|family,false
+P016,Nameplate Keyring,Personalized Gifts,Engravable acrylic keyring,Birthday,160,80,150,18,sister|brother|friend,false
+P017,Glass Achievement Trophy,Trophies,Engravable clear glass award,Corporate,1250,780,30,18,teacher|friend,false
+P018,Insulated Steel Bottle,Water Bottles,Insulated 500 ml steel bottle,Corporate,790,460,42,18,father|brother|teacher,false
+P019,Printed Coffee Mug,Mugs,Patterned ceramic coffee mug,Birthday,260,140,75,18,father|brother|friend|teacher,false
+P020,Minimalist Wall Clock,Wall Clocks,Quiet round wall clock,Wedding,690,400,26,18,father|family,false
+P021,Anniversary Snack Hamper,Gift Hampers,Tea with sweet and savoury snacks,Anniversary,890,540,34,18,mother|father|family,false
+P022,Glass Bud Vase,Glass Showpieces,Small coloured glass vase,Birthday,320,185,4,18,mother|sister|teacher|friend,false
+P023,Botanical Tea Gift Set,Tea & Wellness,Three loose-leaf teas with a reusable infuser.,Birthday|Mother's Day|Thank You,640,390,40,18,mother|sister|teacher|friend,true
+P024,Bamboo Pen and Stand,Desk Accessories,Bamboo pen with a matching desktop stand.,Father's Day|Birthday|Thank You,460,260,28,18,father|teacher|brother,true
+P025,Thank You Teacher Journal,Stationery,Undated journal with a teacher appreciation note.,Teacher's Day|Thank You,420,230,35,18,teacher,false
+P026,Friendship Bracelet Set,Accessories,Two matching adjustable thread bracelets.,Birthday|Friendship Day,340,175,50,18,friend|sister|brother,false
+P027,Family Memory Album,Photo Albums,Slip-in album for sixty family photographs.,Anniversary|Housewarming|Birthday,760,430,26,18,mother|father|family,false
+P028,Carved Serving Board,Home Decor,Wooden serving board with an easy-grip handle.,Wedding|Anniversary|Housewarming,840,520,24,18,mother|father|friend|family,false
+P029,Craft Coffee Tasting Box,Gift Hampers,Four small bags of roasted coffee for a tasting flight.,Father's Day|Birthday|Thank You,690,400,32,18,father|brother|teacher|friend,false
+P030,Pressed Flower Bookmark,Stationery,Translucent bookmark with dried flowers and a ribbon.,Birthday|Thank You|Teacher's Day,210,100,55,18,mother|sister|teacher|friend,false

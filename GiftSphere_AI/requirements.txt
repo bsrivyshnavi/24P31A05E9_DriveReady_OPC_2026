@@ -1,0 +1,14 @@
+streamlit>=1.50,<2
+langgraph>=1.0.10,<2
+langgraph-checkpoint-sqlite>=3,<4
+langchain>=1.2,<2
+langchain-core>=1.2.22,<2
+langchain-groq>=1.0,<2
+python-dotenv>=1.1,<2
+pandas>=2.3,<3
+plotly>=6,<7
+openpyxl>=3.1.5,<4
+reportlab>=4.4,<5
+pydantic>=2.11,<3
+tzdata>=2025.2
+pytest>=8.4,<10
